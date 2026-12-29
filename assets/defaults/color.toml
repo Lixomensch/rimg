@@ -1,0 +1,8 @@
+# Rimg palette. Install as ~/.config/rimg/color.toml.
+
+background = "#1A1B26"
+surface = "#272C40"
+foreground = "#C0CAF5"
+accent = "#BB9AF7"
+error = "#F7768E"
+canvas = "#1A1B26"

@@ -1,0 +1,82 @@
+# Local package built from the checkout above this directory.
+pkgname=rimg
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Single-image viewer and editor for Wayland'
+arch=('x86_64')
+depends=('glibc' 'libgcc' 'wayland' 'libxkbcommon' 'fontconfig'
+         'vulkan-icd-loader' 'vulkan-driver')
+makedepends=('cargo')
+optdepends=('wl-clipboard: copy edited images'
+            'xdg-desktop-portal: open and save dialogs with a FileChooser backend')
+
+_features=()
+case "${RIMG_PKG_HEIF:-0}" in
+    0) ;;
+    1)
+        _features=(--features heif)
+        depends+=('libheif>=1.21' 'dav1d' 'libde265')
+        makedepends+=('pkgconf')
+        ;;
+    *)
+        printf '%s\n' 'RIMG_PKG_HEIF must be 0 or 1.' >&2
+        return 1
+        ;;
+esac
+
+case "${RIMG_PKG_JXL:-0}" in
+    0) ;;
+    1) _features+=(--features jxl) ;;
+    *)
+        printf '%s\n' 'RIMG_PKG_JXL must be 0 or 1.' >&2
+        return 1
+        ;;
+esac
+
+prepare() {
+    local checkout="$startdir/../.."
+    cd "$srcdir"
+    cp -r "$checkout"/{Cargo.toml,Cargo.lock,src,assets,docs,README.md} .
+
+    local notice
+    for notice in LICENSE LICENSE.md COPYING NOTICE NOTICE.md; do
+        if [[ -f "$checkout/$notice" ]]; then
+            cp "$checkout/$notice" .
+        fi
+    done
+}
+
+build() {
+    cd "$srcdir"
+    cargo build --release --locked --target-dir "$srcdir/target" "${_features[@]}"
+}
+
+check() {
+    cd "$srcdir"
+    cargo test --release --locked --target-dir "$srcdir/target" "${_features[@]}"
+    [[ "$("$srcdir/target/release/rimg" --version)" == "rimg $pkgver" ]]
+}
+
+package() {
+    cd "$srcdir"
+    local app_id=io.github.rimg.Rimg
+    local binary="$srcdir/target/release/rimg"
+    local mime_types desktop notice
+    mime_types="$("$binary" --mime-types)"
+    desktop="$pkgdir/usr/share/applications/$app_id.desktop"
+
+    install -Dm755 "$binary" "$pkgdir/usr/bin/rimg"
+    install -Dm644 "assets/desktop/$app_id.desktop" "$desktop"
+    sed -i "s|^MimeType=.*|MimeType=$mime_types|" "$desktop"
+    install -Dm644 "assets/desktop/$app_id.svg" \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/$app_id.svg"
+    install -Dm644 -t "$pkgdir/usr/share/rimg/defaults" assets/defaults/*.toml
+    install -Dm644 -t "$pkgdir/usr/share/doc/rimg" README.md docs/*.md
+
+    for notice in LICENSE LICENSE.md COPYING NOTICE NOTICE.md; do
+        if [[ -f "$notice" ]]; then
+            install -Dm644 "$notice" "$pkgdir/usr/share/licenses/rimg/$notice"
+        fi
+    done
+    return 0
+}

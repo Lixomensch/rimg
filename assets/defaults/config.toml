@@ -1,0 +1,103 @@
+# Rimg commands and shortcuts. Install as ~/.config/rimg/config.toml.
+
+[commands]
+"info" = "info"
+"adjust" = "adjust"
+"brightness" = "brightness"
+"contrast" = "contrast"
+# Command name without the leading colon = action ID
+"w" = "write"
+"write" = "write"
+"q" = "quit"
+"quit" = "quit"
+"wq" = "write-quit"
+"sav" = "save-as"
+"savq" = "save-as-quit"
+"name" = "name"
+"format" = "format"
+"quality" = "quality"
+"copy" = "copy"
+"e" = "open"
+"edit" = "open"
+"q!" = "quit-discard"
+"quit!" = "quit-discard"
+"x" = "exit"
+"xit" = "exit"
+"undo" = "undo"
+"u" = "undo"
+"redo" = "redo"
+"red" = "redo"
+"crop" = "crop"
+"move-crop" = "move-crop"
+"resize-crop" = "resize-crop"
+"redraw-crop" = "redraw-crop"
+"pen" = "pen"
+"text" = "text"
+"text-newline" = "text-newline"
+"rotate" = "rotate-clockwise"
+"rotate-left" = "rotate-counterclockwise"
+"flip-horizontal" = "flip-horizontal"
+"flip-vertical" = "flip-vertical"
+"resize" = "resize"
+"fit" = "fit"
+"actual" = "actual"
+"apply" = "apply"
+"cancel" = "cancel"
+"toolbar" = "toggle-toolbar"
+"play" = "toggle-playback"
+"help" = "help"
+"h" = "help"
+
+[keybinds]
+# Key chord = command name or { action = "...", repeat = false }
+":" = "open-cmdline"
+"Shift+:" = "open-cmdline"
+"Ctrl+O" = "e"
+"Ctrl+/" = "toggle-toolbar"
+"Space" = "toggle-playback"
+"Tab" = "cycle-controls"
+"Shift+Tab" = "navigate-previous"
+"V" = "crop"
+"P" = "pen"
+"T" = "text"
+"R" = "rotate-clockwise"
+"Shift+R" = "rotate-counterclockwise"
+"Shift+H" = "flip-horizontal"
+"Shift+V" = "flip-vertical"
+"Shift+C" = "resize"
+"Enter" = "apply"
+"Shift+Enter" = "text-newline"
+"Escape" = "cancel"
+"U" = "undo"
+"Ctrl+R" = "redo"
+"0" = "fit"
+"1" = "actual"
+"Y" = "copy"
+"Ctrl+S" = "w"
+"Ctrl+Shift+S" = { action = "sav", repeat = false }
+
+# Navigation follows the active control. Letters remain text in text fields.
+"H" = { action = "move-left", repeat = true }
+"Left" = { action = "move-left", repeat = true }
+"L" = { action = "move-right", repeat = true }
+"Right" = { action = "move-right", repeat = true }
+"K" = { action = "move-up", repeat = true }
+"Up" = { action = "move-up", repeat = true }
+"J" = { action = "move-down", repeat = true }
+"Down" = { action = "move-down", repeat = true }
+"Ctrl+P" = { action = "move-up", repeat = true }
+"Ctrl+N" = { action = "move-down", repeat = true }
+
+# Larger crop moves and changes to the crop size. Holding a repeating crop bind accelerates.
+"Shift+Left" = { action = "move-crop -10 0", repeat = true }
+"Shift+Right" = { action = "move-crop 10 0", repeat = true }
+"Shift+Up" = { action = "move-crop 0 -10", repeat = true }
+"Shift+Down" = { action = "move-crop 0 10", repeat = true }
+"Alt+Left" = { action = "resize-crop -1 0", repeat = true }
+"Alt+Right" = { action = "resize-crop 1 0", repeat = true }
+"Alt+Up" = { action = "resize-crop 0 -1", repeat = true }
+"Alt+Down" = { action = "resize-crop 0 1", repeat = true }
+"Shift+Alt+Left" = { action = "resize-crop -10 0", repeat = true }
+"Shift+Alt+Right" = { action = "resize-crop 10 0", repeat = true }
+"Shift+Alt+Up" = { action = "resize-crop 0 -10", repeat = true }
+"Shift+Alt+Down" = { action = "resize-crop 0 10", repeat = true }

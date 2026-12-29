@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Rimg
+Comment=Open and edit an image
+Exec=rimg %f
+Icon=io.github.rimg.Rimg
+Terminal=false
+Categories=Graphics;Photography;
+MimeType=image/png;image/jpeg;image/webp;image/bmp;image/vnd.microsoft.icon;image/tiff;image/x-tga;image/x-targa;image/svg+xml;image/gif;
